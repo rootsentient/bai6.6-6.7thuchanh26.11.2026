@@ -1,0 +1,21 @@
+IF DB_ID(N'PowerGridDemo') IS NULL CREATE DATABASE PowerGridDemo;
+GO
+USE PowerGridDemo;
+GO
+IF OBJECT_ID(N'dbo.Substations',N'U') IS NULL
+BEGIN
+ CREATE TABLE dbo.Substations (StationId NVARCHAR(30) PRIMARY KEY, Name NVARCHAR(150) NOT NULL);
+ INSERT dbo.Substations VALUES (N'HD110',N'Trạm 110kV Hà Đông'),(N'CH220',N'Trạm 220kV Chèm');
+END;
+GO
+IF OBJECT_ID(N'dbo.GridLogs',N'U') IS NULL
+BEGIN
+ CREATE TABLE dbo.GridLogs (
+  LogId BIGINT IDENTITY(1,1) PRIMARY KEY,
+  StationId NVARCHAR(30) NOT NULL REFERENCES dbo.Substations(StationId),
+  RecordedAt DATETIME2 NOT NULL,
+  Voltage FLOAT NOT NULL CHECK (Voltage BETWEEN 108 AND 115),
+  LoadPercent INT NOT NULL CHECK (LoadPercent BETWEEN 86 AND 98)
+ );
+END;
+GO
